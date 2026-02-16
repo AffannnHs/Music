@@ -4,12 +4,18 @@ Full-stack web app untuk streaming MP3 dan download MP4 dengan role Super Admin 
 
 ## Getting Started
 
+Kalau kamu baru pindahin folder project (mis. dari folder lain ke `Music`) dan ada error aneh, bersihkan cache build dulu:
+
+```bash
+npm run clean
+```
+
 ## Supabase
 - Jalankan migrasi SQL:
   - `supabase/migrations/0001_init.sql`
   - `supabase/migrations/0002_storage.sql`
   - `supabase/migrations/0003_affan_super_admin.sql`
-- Buat `.env.local` berdasarkan `.env.example`.
+- Isi env vars di file `.env` (lihat template di repo).
 
 ## Dependencies (yt-dlp + ffmpeg)
 Fitur **Upload YouTube → MP3** dan **Download MP4** butuh `yt-dlp` dan `ffmpeg` tersedia di server.
