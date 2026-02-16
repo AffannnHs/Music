@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0b0f14;
+  --foreground: rgba(255, 255, 255, 0.92);
+  --card: rgba(17, 24, 39, 0.72);
+  --card-solid: #111827;
+  --border: rgba(255, 255, 255, 0.08);
+  --primary: #34d399;
+  --muted: rgba(255, 255, 255, 0.62);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-solid: var(--card-solid);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-muted: var(--muted);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000;
+    --foreground: #ffffff;
+  }
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 20% -10%, rgba(34, 211, 238, 0.16), transparent 60%),
+    radial-gradient(900px 500px at 80% 0%, rgba(52, 211, 153, 0.14), transparent 55%),
+    var(--background);
+  color: var(--foreground);
+}
+
+* {
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+@keyframes af-indeterminate {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(240%);
+  }
+}
+
+@keyframes af-float {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes af-glow {
+  0% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes af-eq-pulse {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.af-eq-badge {
+  position: relative;
+}
+
+.af-eq {
+  display: flex;
+  height: 100%;
+  width: 100%;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px;
+}
+
+.af-eq--idle .af-eq-bar {
+  animation: none;
+  opacity: 0.7;
+}
+
+.af-eq-bar {
+  width: 3px;
+  height: var(--eq-h, 40%);
+  border-radius: 999px;
+  transform-origin: bottom;
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.95), rgba(52, 211, 153, 0.85));
+  animation: af-eq-pulse 1.2s ease-in-out infinite;
+  animation-delay: var(--eq-d, 0s);
+}
+
+@keyframes af-sheen {
+  0% {
+    transform: translateX(-140%);
+  }
+  100% {
+    transform: translateX(140%);
+  }
+}
+
+@keyframes af-shake {
+  0% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+  75% {
+    transform: translateX(-4px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.af-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes af-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(6);
+    opacity: 0;
+  }
+}
+
+.af-ripple::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: rgba(52, 211, 153, 0.35);
+  transform: translate(-50%, -50%) scale(0);
+  pointer-events: none;
+}
+
+.af-ripple:active::after {
+  animation: af-ripple 450ms ease-out;
+}
+
+.af-tilt {
+  transition: transform 180ms ease;
+}
+
+.group:hover .af-tilt {
+  transform: rotate(-0.6deg) scale(1.02);
+}
+
+.af-indeterminate {
+  position: relative;
+  overflow: hidden;
+}
+
+.af-indeterminate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%);
+  background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.4), transparent);
+  animation: af-indeterminate 1.35s ease-in-out infinite;
+}
+
+.af-shake {
+  animation: af-shake 240ms ease-in-out;
+}
+
+.af-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.af-surface::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: radial-gradient(600px 140px at 20% 0%, rgba(34, 211, 238, 0.18), transparent 55%),
+    radial-gradient(520px 160px at 80% 20%, rgba(52, 211, 153, 0.16), transparent 60%);
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.af-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transform: translateX(-140%);
+  pointer-events: none;
+}
+
+.af-surface:hover::after {
+  animation: af-sheen 900ms ease-out;
+}
+
+.af-hoverlift {
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.af-hoverlift:hover {
+  transform: translateY(-2px);
+}
+
+.af-press:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.af-icon {
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+.af-icon-pop:hover .af-icon {
+  transform: scale(1.08);
+}
+
+.af-icon-spin:hover .af-icon {
+  transform: rotate(-10deg) scale(1.06);
+}
+
+.af-badge-float {
+  animation: af-float 2.1s ease-in-out infinite;
+}
+
+.af-badge-glow {
+  animation: af-glow 1.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .af-indeterminate::before {
+    animation: none;
+  }
+  .af-shake {
+    animation: none;
+  }
+  .af-surface:hover::after {
+    animation: none;
+  }
+  .af-hoverlift,
+  .af-icon,
+  .af-badge-float,
+  .af-badge-glow,
+  .af-eq-bar {
+    transition: none;
+    animation: none;
+  }
+  .af-hoverlift:hover {
+    transform: none;
+  }
+  .af-icon-pop:hover .af-icon,
+  .af-icon-spin:hover .af-icon {
+    transform: none;
+  }
+}
